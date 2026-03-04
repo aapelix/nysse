@@ -3,6 +3,8 @@ import { MapView } from "./components/MapView";
 import { useStore } from "./store/store";
 import "./App.css";
 
+const WS_URL = import.meta.env.VITE_WS_URL || "ws://localhost:3000/ws";
+
 function App() {
   const ws = useStore((state) => state.ws);
   const setWs = useStore((state) => state.setWs);
@@ -11,7 +13,7 @@ function App() {
 
   useEffect(() => {
     if (!ws) {
-      const newWs = new WebSocket("ws://localhost:3000/ws");
+      const newWs = new WebSocket(WS_URL);
 
       newWs.onopen = () => console.log("ws opened");
 
