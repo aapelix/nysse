@@ -15,4 +15,5 @@ export interface Bus {
   route: string;
   latitude: number;
   longitude: number;
+  angle: number;
 }

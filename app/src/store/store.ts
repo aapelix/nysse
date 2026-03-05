@@ -8,6 +8,10 @@ interface StoreState {
   stops: Stop[];
   setBuses: (buses: Bus[]) => void;
   setStops: (stops: Stop[]) => void;
+  tramLines: string[];
+  setTramLines: (lines: string[]) => void;
+  infoOpen: boolean;
+  setInfoOpen: (open: boolean) => void;
 }
 
 export const useStore = create<StoreState>((set) => ({
@@ -17,4 +21,8 @@ export const useStore = create<StoreState>((set) => ({
   stops: [],
   setBuses: (buses) => set({ buses }),
   setStops: (stops) => set({ stops }),
+  tramLines: [],
+  setTramLines: (lines) => set({ tramLines: lines }),
+  infoOpen: false,
+  setInfoOpen: (open) => set({ infoOpen: open }),
 }));

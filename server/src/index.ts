@@ -104,6 +104,14 @@ serve({
       if (!upgraded) {
         return new Response("upgrade failed", { status: 400 });
       }
+    } else if (url.pathname === "/types") {
+      return new Response(JSON.stringify({ trams: ["1", "3"] }), {
+        headers: {
+          "Content-Type": "application/json",
+          "Access-Control-Allow-Origin": "*",
+          "Access-Control-Allow-Methods": "GET, OPTIONS",
+        },
+      });
     }
     return new Response("use ws at /ws", { status: 400 });
   },

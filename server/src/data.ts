@@ -17,6 +17,7 @@ export interface Bus {
   route: string;
   latitude: number;
   longitude: number;
+  angle: number;
 }
 // API responses
 //
@@ -29,6 +30,7 @@ interface BusActivity {
       latitude: number;
       longitude: number;
     };
+    bearing: number;
   };
 }
 
@@ -50,6 +52,7 @@ export async function fetchBuses(): Promise<Bus[]> {
         route: monitoredVehicleJourney.lineRef,
         latitude: monitoredVehicleJourney.vehicleLocation.latitude,
         longitude: monitoredVehicleJourney.vehicleLocation.longitude,
+        angle: monitoredVehicleJourney.bearing,
       };
     });
   } catch (err) {

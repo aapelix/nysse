@@ -2,18 +2,21 @@ import { useEffect } from "preact/hooks";
 import { MapView } from "./components/MapView";
 import { useStore } from "./store/store";
 import "./App.css";
+import Info from "./components/Info";
 
-const WS_URL = import.meta.env.VITE_WS_URL || "ws://localhost:3000/ws";
+const API_URL = import.meta.env.VITE_API_URL;
 
 function App() {
   const ws = useStore((state) => state.ws);
   const setWs = useStore((state) => state.setWs);
   const setBuses = useStore((state) => state.setBuses);
   const setStops = useStore((state) => state.setStops);
+  const tramLines = useStore((state) => state.tramLines);
+  const setTramLines = useStore((state) => state.setTramLines);
 
   useEffect(() => {
     if (!ws) {
-      const newWs = new WebSocket(WS_URL);
+      const newWs = new WebSocket(`ws://${API_URL}/ws`);
 
       newWs.onopen = () => console.log("ws opened");
 
@@ -38,10 +41,26 @@ function App() {
     }
   }, [ws]);
 
+  async function fetchTramLines() {
+    try {
+      const res = await fetch(`http://${API_URL}/types`);
+      const data = await res.json();
+      setTramLines(data.trams);
+    } catch (err) {
+      console.error("error fetching tram lines:", err);
+    }
+  }
+
+  useEffect(() => {
+    if (tramLines.length === 0) {
+      fetchTramLines();
+    }
+  }, [setTramLines, tramLines]);
+
   return (
-    <main class="container">
-      <h1>Welcome to Tauri + Preact</h1>
+    <main class="container text-[#0f0f0f] dark:text-[#f0f0f0]">
       <MapView />
+      <Info />
     </main>
   );
 }
